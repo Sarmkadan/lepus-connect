@@ -195,9 +195,10 @@ curl -X POST https://lepus.zaidev.ch/api/upload \
 | POST | `/api/chats/direct` | Start DM |
 | POST | `/api/chats/group` | Create group |
 | GET | `/api/chats` | List your chats |
-| POST | `/api/messages/send` | Send message |
+| POST | `/api/messages/send` | Send message (`chatId`, `text`; optional `format`: `""` plain or `"markdown"` = CommonMark/GFM rendered by clients, other values -> 400) |
+| POST | `/api/messages/edit` | Edit own message (`chatId`, `seq`, `text`; optional `format`, pass `"markdown"` again to keep it) |
 | POST | `/api/messages/read` | Mark as read |
-| GET | `/api/history` | Message history |
+| GET | `/api/history` | Message history (`chatId`; optional `beforeSeq`, `limit`=50) |
 | POST | `/api/upload` | Upload file |
 | GET | `/api/file/{id}` | Download file |
 | WS | `/ws?token=...` | Realtime WebSocket |
